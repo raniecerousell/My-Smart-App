@@ -111,6 +111,21 @@
         margin: 1rem auto;
       }
 
+      .patient-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.patient-grid strong,
+.patient-grid span {
+  display: block;
+}
+
+.patient-grid strong {
+  margin-bottom: .15rem;
+}
+      
       .result {
         flex-direction: column;
         gap: .25rem;
@@ -133,11 +148,33 @@
     </section>
 
     <div id="record" hidden>
-      <header>
-        <h1>My Patient Record</h1>
-        <p class="muted">Your patient information</p>
-        <p id="identity">Loading patient information...</p>
-      </header>
+  <h1>My record</h1>
+
+  <header>
+    <h2>Patient details</h2>
+
+    <div class="patient-grid">
+      <div>
+        <strong>Name</strong>
+        <span id="patient-name">Loading...</span>
+      </div>
+
+      <div>
+        <strong>Gender</strong>
+        <span id="patient-gender">Loading...</span>
+      </div>
+
+      <div>
+        <strong>Birth date</strong>
+        <span id="patient-birthdate">Loading...</span>
+      </div>
+
+      <div>
+        <strong>Age</strong>
+        <span id="patient-age">Loading...</span>
+      </div>
+    </div>
+  </header>
 
       <section>
         <h2>Recent results</h2>
@@ -211,11 +248,16 @@
     function loadPatient(client) {
       return client.patient.read()
         .then(function (patient) {
-          document.getElementById("identity").textContent =
-            formatName(patient) + " · " +
-            (patient.gender || "Gender not recorded") + " · " +
-            (patient.birthDate || "Birth date not recorded") + " · " +
-            formatAge(patient.birthDate);
+         document.getElementById("patient-name").textContent = formatName(patient);
+
+document.getElementById("patient-gender").textContent =
+  patient.gender || "Not recorded";
+
+document.getElementById("patient-birthdate").textContent =
+  formatDate(patient.birthDate) || "Not recorded";
+
+document.getElementById("patient-age").textContent =
+  formatAge(patient.birthDate); 
 
           return loadObservations(client);
         })
