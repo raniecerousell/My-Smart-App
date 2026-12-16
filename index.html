@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My Patient Record | SMART Patient App</title>
   <script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.1/bundle/fhir-client.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <style>
     * {
       box-sizing: border-box;
@@ -500,6 +501,24 @@ document.getElementById("patient-age").textContent =
       return age + " years old";
     }
 
+    <section>
+  <h2>SMART Health Link</h2>
+
+  <p class="muted">
+    Create a secure health link to share your patient summary.
+  </p>
+
+  <p>
+    <button id="share" type="button">Create health link</button>
+  </p>
+
+  <p id="share-status" class="muted"></p>
+
+  <textarea id="share-link" hidden readonly></textarea>
+
+  <div id="qr" hidden aria-label="QR code for the SMART Health Link"></div>
+</section>
+      
     // Displays a plain-language page error without hiding the sign-in
     // or patient information sections that are already available.
     function showPageError(message) {
@@ -514,6 +533,12 @@ document.getElementById("patient-age").textContent =
       sessionStorage.clear();
       location.href = "./";
     });
+    document.getElementById("share").addEventListener("click", function () {
+  createHealthLink().catch(function (error) {
+    document.getElementById("share-status").textContent =
+      error.message || String(error);
+  });
+});
   </script>
 </body>
 </html>
