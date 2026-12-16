@@ -217,12 +217,25 @@
             </div>
           </div>
         </div>
-      </section>
+     </section>
 
+<section>
+  <h2>SMART Health Link</h2>
+  <p class="muted">
+    Create a secure health link to share your patient summary.
+  </p>
+  <p>
+    <button id="share" type="button">Create health link</button>
+  </p>
+  <p id="share-status" class="muted"></p>
+  <textarea id="share-link" hidden readonly></textarea>
+  <div id="qr" hidden aria-label="QR code for the SMART Health Link"></div>
+</section>
+      
       <p><a href="./" id="sign-out">Sign out</a></p>
-    </div>
+</div>
 
-    <p id="page-error" class="error" hidden></p>
+<p><a href="./" id="sign-out">Sign out</a></p> 
   </main>
 
   <script>
@@ -500,24 +513,6 @@ document.getElementById("patient-age").textContent =
 
       return age + " years old";
     }
-
-    <section>
-  <h2>SMART Health Link</h2>
-
-  <p class="muted">
-    Create a secure health link to share your patient summary.
-  </p>
-
-  <p>
-    <button id="share" type="button">Create health link</button>
-  </p>
-
-  <p id="share-status" class="muted"></p>
-
-  <textarea id="share-link" hidden readonly></textarea>
-
-  <div id="qr" hidden aria-label="QR code for the SMART Health Link"></div>
-</section>
       
     // Displays a plain-language page error without hiding the sign-in
     // or patient information sections that are already available.
